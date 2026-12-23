@@ -18,7 +18,7 @@ import {
 } from "./document-form";
 type S = components["schemas"];
 import { stamp, price } from "./document-format";
-import { Fifo } from "./source-document";
+import { Fifo, FifoButton } from "./source-document";
 type Filters = Range & {
   market: string;
   warehouse: string;
@@ -168,7 +168,7 @@ export default function Documents({
     "Кол-во",
     "Цена",
     "Сумма",
-    ...(fifo ? ["Партии"] : []),
+    ...(fifo ? ["Себестоимость"] : []),
   ];
   return (
     <>
@@ -258,13 +258,8 @@ export default function Documents({
                           <b>{money(l.amount)}</b>
                         </td>
                         {fifo && (
-                          <td data-label="Партии">
-                            <button
-                              className="productLink"
-                              onClick={() => inspect(l)}
-                            >
-                              FIFO
-                            </button>
+                          <td data-label="Себестоимость">
+                            <FifoButton onClick={() => inspect(l)} />
                           </td>
                         )}
                       </tr>

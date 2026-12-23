@@ -1,3 +1,4 @@
+import { ChevronRight, Layers } from "lucide-react";
 import Skeleton from "./skeleton";
 import { useEffect, useState } from "react";
 import { api } from "../api/client";
@@ -6,6 +7,27 @@ import { money } from "./analytics";
 import { Modal, collect, type Doc } from "./document-form";
 type S = components["schemas"];
 import { stamp, price } from "./document-format";
+export function FifoButton({
+  onClick,
+  label = "FIFO",
+}: {
+  onClick: () => void;
+  label?: string;
+}) {
+  return (
+    <button
+      type="button"
+      className="fifoButton"
+      onClick={onClick}
+      title="Показать расчёт себестоимости по партиям"
+    >
+      <Layers size={16} aria-hidden="true" />
+      {label}
+      <ChevronRight size={15} aria-hidden="true" />
+    </button>
+  );
+}
+
 export function Fifo({
   line,
   close,
@@ -41,9 +63,12 @@ export function Fifo({
   }, [line.public_id]);
   return (
     <Modal title="Себестоимость FIFO" close={close}>
-      <p>
-        {line.product_name} · {line.quantity} шт.
-      </p>
+      <div className="fifoIntro">
+        <strong>
+          {line.product_name} · {line.quantity} шт.
+        </strong>
+        <small>Сначала списываются товары из самых ранних поступлений.</small>
+      </div>
       {error ? (
         "Не удалось получить партии"
       ) : !data ? (
@@ -66,7 +91,7 @@ export function Fifo({
         ))
       )}
       {data?.length ? (
-        <div className="line">
+        <div className="line fifoTotal">
           Итого по FIFO <b>{money(data[0].line_cost)}</b>
         </div>
       ) : null}
@@ -136,9 +161,7 @@ function SourceDocument({
                 <b>{money(r.amount)}</b>
               </div>
               {!receipt && (
-                <button className="calendar" onClick={() => inspect(r)}>
-                  Партии FIFO
-                </button>
+                <FifoButton label="Партии FIFO" onClick={() => inspect(r)} />
               )}
             </section>
           ))}

@@ -2411,3 +2411,40 @@ nav a,
     display: none;
   }
 }
+
+.fifoButton {
+  display: inline-flex;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: var(--gold);
+  color: #302013;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.fifoButton:hover {
+  background: #ffe4b9;
+  color: #231608;
+}
+.fifoButton:focus-visible {
+  outline-offset: 3px;
+}
+.fifoIntro {
+  margin: 14px 0;
+}
+.fifoIntro small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}
+.line.fifoTotal {
+  padding: 14px;
+  border: 1px solid #efd0a03b;
+  border-radius: 14px;
+  background: #efd0a012;
+  color: var(--gold);
+}
+.fifoTotal b {
+  font-size: 1.2em;
+}
