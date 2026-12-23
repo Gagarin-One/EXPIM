@@ -2,6 +2,8 @@
 
 Локальный прототип для одной компании. Данные Ozon и Wildberries воспроизводятся через WireMock. Вход в деморежим не требует пароля.
 
+[Посмотреть скриншоты](#screenshots)
+
 ## Быстрый запуск
 
 Нужен Docker с Compose v2. [Скачайте ZIP](https://github.com/Gagarin-One/EXPIM/archive/refs/heads/main.zip), распакуйте и откройте терминал в папке с `compose.yaml`. Выполните одну команду.
@@ -17,6 +19,34 @@ docker compose up --build -d
 Для остановки выполните `docker compose down`. Данные сохранятся. Для диагностики используйте `docker compose ps -a` и `docker compose logs migrate api`. Для migrate нормален выход с кодом 0. Дополнительная проверка в Bash — `./expim-infrastructure/scripts/smoke.sh`. Успешный результат — `EXPIM OK`.
 
 [Проверка API](http://127.0.0.1:3000/api/v1/health/) · [OpenAPI](http://127.0.0.1:3000/api/v1/schema/)
+
+<a id="screenshots"></a>
+## Интерфейс EXPIM
+
+На экране собственника видны прибыль, выручка, маржа и стоимость запасов. Из отчёта можно перейти к отдельным операциям.
+
+![Обзор бизнеса за 1–7 декабря с динамикой выручки и прибыли, расходами и результатами Ozon и WB](docs/screenshots/overview.png)
+
+<details>
+<summary>Финансы — отчёт о прибылях и убытках и показатели по артикулам</summary>
+
+![Финансовый отчёт с расшифровкой расходов и прибылью по товарам](docs/screenshots/finance.png)
+
+</details>
+
+<details>
+<summary>Склад — остатки, резервы и стоимость товаров</summary>
+
+![Остатки товаров А и Б на складе и их стоимость](docs/screenshots/inventory.png)
+
+</details>
+
+<details>
+<summary>Продажи — расчёт себестоимости по FIFO</summary>
+
+![Две единицы товара А из разных партий по 800 и 1 000 рублей дают себестоимость 1 800 рублей](docs/screenshots/fifo.png)
+
+</details>
 
 ## Материалы задания
 
