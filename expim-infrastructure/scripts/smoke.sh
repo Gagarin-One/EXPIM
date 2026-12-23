@@ -1,7 +1,9 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/../.."
-base="http://127.0.0.1:${EXPIM_PORT:-3000}"
+address=$(docker compose port gateway 8080)
+base="http://$address"
+echo "Проверка EXPIM · $base"
 fetch() {
   tries=0
   until response=$(curl -fs --max-time 6 "$base$1"); do

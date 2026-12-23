@@ -6,7 +6,9 @@
 
 ## Быстрый запуск
 
-Нужен Docker с Compose v2. [Скачайте ZIP](https://github.com/Gagarin-One/EXPIM/archive/refs/heads/main.zip), распакуйте и откройте терминал в папке с `compose.yaml`. Выполните одну команду.
+1. Запустите Docker Desktop и дождитесь запуска движка. На Linux подойдёт Docker Engine с Compose v2. Для первой сборки нужен интернет.
+2. [Скачайте ZIP](https://github.com/Gagarin-One/EXPIM/archive/refs/heads/main.zip) и распакуйте его. Откройте терминал в папке **EXPIM-main**, где лежит файл `compose.yaml`. В Windows можно открыть папку в Проводнике, ввести `powershell` в адресную строку и нажать Enter.
+3. Выполните команду и дождитесь запуска контейнера `gateway`. Если порт 3000 уже занят, сначала выберите [другой порт](#port).
 
 ```sh
 docker compose up --build -d
@@ -25,9 +27,12 @@ docker compose up --build -d
 
 ![Списание из двух партий и итоговая себестоимость 1 800 ₽](docs/screenshots/fifo.png)
 
-### Параметры запуска
+<a id="port"></a>
+### Если порт 3000 занят
 
-Если порт занят, задайте `EXPIM_PORT=3100` в файле `.env` рядом с `compose.yaml` и откройте [порт 3100](http://127.0.0.1:3100/). Для браузерных тестов в этом случае задайте `EXPIM_URL=http://127.0.0.1:3100`.
+Создайте файл `.env` рядом с `compose.yaml` со строкой `EXPIM_PORT=3100`. Повторите команду запуска и откройте [EXPIM на порту 3100](http://127.0.0.1:3100/). В остальных локальных ссылках замените `3000` на `3100`. Для браузерных тестов в этом случае задайте `EXPIM_URL=http://127.0.0.1:3100`.
+
+### Остановка и диагностика
 
 Для остановки выполните `docker compose down`. Данные сохранятся. Для диагностики используйте `docker compose ps -a` и `docker compose logs migrate api`. Для migrate нормален выход с кодом 0. Дополнительная проверка в Bash — `./expim-infrastructure/scripts/smoke.sh`. Успешный результат — `EXPIM OK`.
 
