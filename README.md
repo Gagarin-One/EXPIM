@@ -23,26 +23,24 @@ docker compose up --build -d
 <a id="screenshots"></a>
 ## Интерфейс EXPIM
 
-На экране собственника видны прибыль, выручка, маржа и стоимость запасов. Из отчёта можно перейти к отдельным операциям.
-
 ![Обзор бизнеса за 1–7 декабря с динамикой выручки и прибыли, расходами и результатами Ozon и WB](docs/screenshots/overview.png)
 
 <details>
-<summary>Финансы — отчёт о прибылях и убытках и показатели по артикулам</summary>
+<summary>Финансы</summary>
 
 ![Финансовый отчёт с расшифровкой расходов и прибылью по товарам](docs/screenshots/finance.png)
 
 </details>
 
 <details>
-<summary>Склад — остатки, резервы и стоимость товаров</summary>
+<summary>Склад</summary>
 
 ![Остатки товаров А и Б на складе и их стоимость](docs/screenshots/inventory.png)
 
 </details>
 
 <details>
-<summary>Продажи — расчёт себестоимости по FIFO</summary>
+<summary>Продажи и FIFO</summary>
 
 ![Две единицы товара А из разных партий по 800 и 1 000 рублей дают себестоимость 1 800 рублей](docs/screenshots/fifo.png)
 
