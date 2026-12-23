@@ -1,0 +1,1 @@
+{"request":{"method":"GET","url":"/ozon/status"},"response":{"status":200,"headers":{"Content-Type":"application/json"},"jsonBody":{"source":"ozon","status":"ok"}}}

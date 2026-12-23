@@ -1,0 +1,28 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "/wb/sales"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "sales": [
+        {
+          "id": "6",
+          "at": "2025-12-06T12:00:00+03:00",
+          "sku": "WB-A",
+          "qty": 1,
+          "price": "1500",
+          "expenses": {
+            "5200": "150",
+            "5300": "50",
+            "5400": "100"
+          }
+        }
+      ]
+    }
+  }
+}

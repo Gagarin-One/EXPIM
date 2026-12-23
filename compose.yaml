@@ -1,0 +1,98 @@
+name: expim-demo
+x-backend: &backend
+  build: ./expim-backend
+  environment:
+    EXPIM_DEMO: "1"
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-expim-local-only-unsafe-for-production}
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-expim-local}
+    POSTGRES_HOST: db
+    CELERY_BROKER_URL: redis://redis:6379/0
+    MARKETPLACE_URL: http://mock:8080
+  restart: unless-stopped
+x-ready: &ready
+  migrate:
+    condition: service_completed_successfully
+  redis:
+    condition: service_healthy
+services:
+  db:
+    image: postgres:19
+    environment:
+      POSTGRES_DB: expim
+      POSTGRES_USER: expim
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-expim-local}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "expim", "-d", "expim"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  redis:
+    image: redis:8-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - queue:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+  mock:
+    image: wiremock/wiremock:3.13.1
+    volumes:
+      - ./expim-infrastructure/wiremock/mappings:/home/wiremock/mappings:ro
+    restart: unless-stopped
+  migrate:
+    <<: *backend
+    restart: "no"
+    command: ["sh", "-ec", "python manage.py migrate --noinput && python manage.py setup_roles && python manage.py collectstatic --noinput && python manage.py load_expim"]
+    volumes:
+      - static:/app/staticfiles
+    depends_on:
+      mock:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+  api:
+    <<: *backend
+    depends_on: *ready
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health/', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  worker:
+    <<: *backend
+    command: celery -A config worker -l INFO -c 2 -Q celery,integrations,analytics,maintenance
+    depends_on:
+      <<: *ready
+      mock:
+        condition: service_started
+  beat:
+    <<: *backend
+    command: celery -A config beat -l INFO -s /tmp/beat
+    depends_on: *ready
+  web:
+    build: ./expim-frontend
+    environment:
+      API_URL: http://api:8000
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+  gateway:
+    image: caddy:2-alpine
+    ports:
+      - "127.0.0.1:${EXPIM_PORT:-3000}:8080"
+    volumes:
+      - ./expim-infrastructure/Caddyfile:/etc/caddy/Caddyfile:ro
+      - static:/srv/static:ro
+    depends_on: [web, api]
+    restart: unless-stopped
+volumes:
+  static:
+  pgdata:
+  queue:

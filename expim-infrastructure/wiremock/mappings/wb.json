@@ -1,0 +1,1 @@
+{"request":{"method":"GET","url":"/wb/status"},"response":{"status":200,"headers":{"Content-Type":"application/json"},"jsonBody":{"source":"wb","status":"ok"}}}

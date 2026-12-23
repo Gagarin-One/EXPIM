@@ -1,0 +1,15 @@
+:8080 {
+  handle /admin/* {
+    reverse_proxy api:8000
+  }
+  handle /static/* {
+    root * /srv
+    file_server
+  }
+  handle /api/* {
+    reverse_proxy api:8000
+  }
+  handle {
+    reverse_proxy web:3000
+  }
+}
