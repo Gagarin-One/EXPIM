@@ -1,0 +1,110 @@
+.login {
+  margin-top: clamp(20px, calc((100svh - 680px) / 2), 12vh);
+}
+.login .demo {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.demo p {
+  color: var(--muted);
+  font-size: 0.92em;
+}
+.demo button span {
+  color: var(--gold);
+  font-size: 1.2em;
+}
+.demo button:hover,
+.calendar:hover {
+  border-color: #efd0a05c;
+  background-color: #efd0a015;
+}
+.mobile {
+  padding-left: 6px;
+  color: var(--gold);
+}
+.financeTabs,
+.stockHead .channels {
+  width: fit-content;
+  max-width: 100%;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  background: #08060538;
+  border-radius: 16px;
+}
+.financeTabs button,
+.stockHead .channels button {
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  border-radius: 12px;
+}
+.financeTabs button[aria-pressed="true"],
+.stockHead .channels button[aria-pressed="true"] {
+  background: linear-gradient(120deg, #ffdab034, #dca05e1f);
+  border-color: #ffd59b52;
+  color: var(--gold);
+}
+.financeTabs button:hover,
+.stockHead .channels button:hover {
+  background-color: #fff1;
+  color: var(--gold);
+}
+.metrics > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+.metrics span {
+  line-height: 1.35;
+}
+.metrics strong,
+.metrics .skNumber {
+  line-height: 1.25;
+}
+.line > span:last-child,
+.line > b:last-child {
+  font-variant-numeric: tabular-nums;
+}
+.panel h3 {
+  font-weight: 650;
+  line-height: 1.4;
+}
+.documentDialog > h3,
+.documentDialog > p,
+.documentDialog > section h3 {
+  margin-block: 12px;
+}
+.documentDialog > p,
+.documentDialog > form > p {
+  color: var(--muted);
+}
+.documentDialog > section .calendar {
+  margin-top: 12px;
+}
+dialog.panel {
+  overscroll-behavior: contain;
+  border-color: #ffe8c535;
+  box-shadow: 0 24px 80px #0006;
+}
+dialog.panel > .row:first-child {
+  margin-bottom: 18px;
+}
+dialog.panel > .row:first-child h2 {
+  margin-bottom: 0;
+}
+dialog.panel > .row:first-child button {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  padding: 8px;
+  border-radius: 50%;
+  background: #fff1;
+}
+dialog.panel > .row:first-child button:hover {
+  background: #efd0a02a;
+}

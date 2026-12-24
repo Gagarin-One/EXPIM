@@ -1,0 +1,224 @@
+.filters,
+.legend,
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.filters:empty {
+  display: none;
+}
+.choices {
+  max-height: 126px;
+  overflow: auto;
+  margin-top: 8px;
+}
+.choices label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 8px;
+  background: #fff1;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.choices input {
+  margin: 0;
+  width: 16px;
+  accent-color: var(--gold);
+}
+.legend {
+  gap: 20px;
+  margin: 12px 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.legend span:nth-child(2) {
+  color: var(--gold);
+}
+.legend span:last-child {
+  color: #92d6bc;
+}
+.trend svg {
+  display: block;
+}
+.trend .scroll {
+  max-height: 380px;
+}
+.graph .row,
+.trend .row {
+  flex-wrap: wrap;
+}
+.graph table {
+  white-space: normal;
+}
+.graph td {
+  padding: 9px 3px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 630px) {
+  .calendar {
+    font-size: 12px;
+  }
+  .legend {
+    gap: 8px;
+    font-size: 12px;
+  }
+  .graph table {
+    font-size: 12px;
+  }
+  .graph td:last-child {
+    white-space: nowrap;
+  }
+}
+:root {
+  --red: #ff9993;
+}
+.shell .negative {
+  color: var(--red);
+}
+.bar.loss {
+  background: linear-gradient(125deg, #df7975, #a84346);
+}
+.breakBars {
+  display: grid;
+  gap: 14px;
+  align-content: space-evenly;
+  flex: 1;
+}
+.breakBars .track {
+  position: relative;
+  background: #fff1;
+  border-radius: 6px;
+  margin-top: 6px;
+  height: 9px;
+}
+.breakBars .bar {
+  inset: 0 auto 0 0;
+  height: 100%;
+}
+.breakBars strong {
+  white-space: nowrap;
+}
+dialog.panel {
+  width: min(480px, 94vw);
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+.dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.dates input {
+  min-width: 0;
+}
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 16px;
+}
+.presets button {
+  border: 1px solid var(--line);
+  font-size: 13px;
+  border-radius: 10px;
+  padding: 7px 10px;
+}
+.presets [aria-pressed="true"] {
+  background: #e5bc7b21;
+  border-color: #deb97f99;
+  color: var(--gold);
+}
+select {
+  min-width: 120px;
+  max-width: 100%;
+  text-align: left;
+}
+@supports (appearance: base-select) {
+  select,
+  select::picker(select) {
+    appearance: base-select;
+  }
+  select::picker(select) {
+    background: #29231f;
+    color: var(--ink);
+    border: 1px solid #f4d8ac42;
+    box-shadow: 0 12px 32px #0007;
+    border-radius: 13px;
+    padding: 5px;
+    margin-block: 5px;
+    font:
+      500 14px "Manrope Variable",
+      sans-serif;
+  }
+  select option {
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  select option:checked {
+    background: #eec08424;
+    color: var(--gold);
+  }
+  select option:hover,
+  select option:focus-visible {
+    background: #fff1;
+  }
+  select option::checkmark {
+    order: 1;
+    margin-left: auto;
+  }
+}
+@media (max-width: 760px) {
+  .products table,
+  .operations,
+  .products tbody,
+  .operations tbody {
+    display: block;
+    white-space: normal;
+  }
+  .products thead,
+  .operations thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .products tr,
+  .operations tr {
+    display: block;
+    border-top: 1px solid var(--line);
+    padding: 10px 0;
+  }
+  .products td,
+  .operations td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border: 0;
+    padding: 4px 0;
+    overflow-wrap: anywhere;
+  }
+  .products td:first-child,
+  .operations td:first-child {
+    color: var(--gold);
+    font-weight: 700;
+  }
+  td[data-label]:before {
+    content: attr(data-label);
+    color: var(--muted);
+    text-align: left;
+  }
+  .trend table td,
+  .trend table th {
+    padding: 8px 3px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 400px) {
+  .dates {
+    grid-template-columns: 1fr;
+  }
+}

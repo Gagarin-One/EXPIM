@@ -1,0 +1,86 @@
+:root {
+  color-scheme: dark;
+  --gold: #efd0a0;
+  --ink: #fff5e6;
+  --muted: #d6c9ba;
+  --line: #ffebd728;
+  --radius: 22px;
+  --gap: clamp(14px, 1.35vw, 25px);
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font:
+    500 clamp(14px, 1.08vw, 18px)/1.5 "Manrope Variable",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  background:
+    radial-gradient(ellipse 42% 100% at 3% 35%, #4e382878, transparent),
+    linear-gradient(125deg, #211b18, #100e0e 52%, #1b1614);
+  background-attachment: fixed;
+}
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 12% 32% at 0% 12%, #eeb47699, transparent),
+    radial-gradient(ellipse 9% 9% at 0 40%, #dea46f65, transparent),
+    linear-gradient(51deg, transparent 11%, #d89e6228 14%, transparent 18%);
+  filter: blur(16px);
+  mask-image: linear-gradient(to right, black, transparent 38%);
+}
+button,
+a {
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 13px;
+}
+button:hover,
+a:hover,
+tbody tr:hover {
+  background: #ffdfb510;
+  color: var(--gold);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+h1 {
+  font-size: clamp(29px, 2.52vw, 44px);
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+h2 {
+  font-size: clamp(18px, 1.54vw, 26px);
+  font-weight: 620;
+  letter-spacing: -0.025em;
+}
+.panel,
+aside,
+.calendar {
+  background: linear-gradient(125deg, #ffffff10, transparent 58%), #251f1d87;
+  border: 1px solid #fff2df17;
+  border-radius: var(--radius);
+  box-shadow:
+    inset 0 1px #fff3e608,
+    0 8px 26px #0001;
+  padding: var(--gap) calc(var(--gap) * 1.24);
+  min-width: 0;
+}

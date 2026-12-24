@@ -1,0 +1,156 @@
+.baseline,
+.metrics small {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 20px;
+}
+.baseline {
+  margin: 0 0 12px;
+}
+.metrics small span,
+.gain {
+  font-size: inherit;
+  color: #9bdabb;
+}
+.metrics small {
+  min-height: 20px;
+}
+
+.pnl table {
+  width: 100%;
+  table-layout: fixed;
+}
+.pnl th,
+.pnl td {
+  padding: 12px 8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.pnl th:first-child {
+  text-align: left;
+  width: 31%;
+}
+.pnl tbody th {
+  color: inherit;
+  font-size: inherit;
+  font-weight: 550;
+}
+.pnl td:nth-child(3),
+.pnl tr[data-code="detail"] {
+  color: var(--muted);
+}
+.pnl tr[data-code="detail"] th {
+  padding-left: 24px;
+}
+.pnl tr[data-code="profit"],
+.pnl tr[data-code="gross"] {
+  background: #efd0a00d;
+  color: var(--gold);
+  font-weight: 750;
+}
+.pnl tr[data-code="profit"] {
+  background: #efd0a018;
+}
+.pnl tbody tr:hover {
+  background: #efd0a014;
+}
+.pnl button:hover,
+.pnl button:focus-visible {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .pnl tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-bottom: 1px solid var(--line);
+    padding: 6px 0;
+  }
+  .pnl th:first-child {
+    grid-column: 1/-1;
+    width: auto;
+  }
+  .pnl thead th:first-child {
+    display: none;
+  }
+  .pnl tr :is(td, th) {
+    border: 0;
+    font-size: clamp(11px, 3vw, 14px);
+    padding: 4px 2px;
+    text-align: right;
+  }
+  .pnl tbody tr th:first-child {
+    text-align: left;
+    font-size: 14px;
+  }
+  .pnl tr[data-code="detail"] th {
+    padding-left: 12px;
+  }
+  .pnl button {
+    min-height: 28px;
+  }
+}
+.pnl table button {
+  padding: 0;
+  min-height: 30px;
+  width: 100%;
+  border-radius: 6px;
+  justify-content: flex-end;
+  text-align: right;
+}
+.pnl table th button {
+  justify-content: flex-start;
+  text-align: left;
+}
+.pnl tbody td,
+.pnl tbody th {
+  vertical-align: middle;
+  height: 55px;
+}
+.pnl .bone {
+  max-width: 85%;
+  display: inline-block;
+}
+@media (max-width: 760px) {
+  .pnl tbody td,
+  .pnl tbody th {
+    height: auto;
+    min-height: 38px;
+    align-content: center;
+  }
+}
+
+.baseline {
+  min-height: 20px;
+  align-content: center;
+}
+
+.pnl .singlePeriod th:first-child {
+  width: 64%;
+}
+@media (max-width: 760px) {
+  .pnl .singlePeriod tr {
+    grid-template-columns: 58% 42%;
+    align-items: center;
+  }
+  .pnl .singlePeriod th:first-child {
+    display: block;
+    grid-column: auto;
+    width: auto;
+    text-align: left;
+  }
+}
+@media (min-width: 1061px) and (max-width: 1320px) {
+  .financePanel .journalFilters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 376px) and (max-width: 1060px) {
+  .financePanel .journalFilters .primary {
+    grid-column: auto;
+    min-width: 0;
+    width: 100%;
+  }
+}

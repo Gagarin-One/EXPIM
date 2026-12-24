@@ -1,0 +1,40 @@
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none;
+  }
+}
+.compactChart {
+  display: none;
+}
+@media (max-width: 680px) {
+  .plot {
+    display: none;
+  }
+  .compactChart {
+    display: grid;
+    gap: 12px;
+  }
+  .track {
+    margin-top: 5px;
+    height: 7px;
+    position: relative;
+    background: #fff1;
+    border-radius: 4px;
+  }
+  .track .bar {
+    height: 100%;
+  }
+}
+select,
+.filters button {
+  font:
+    500 14px "Manrope Variable",
+    sans-serif;
+  letter-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #302822;
+  color: var(--gold);
+  padding: 8px 10px;
+  cursor: pointer;
+}

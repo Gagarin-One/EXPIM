@@ -1,0 +1,269 @@
+/* Marketplace scope and chart controls */
+.filters .marketSwitch {
+  display: inline-flex;
+  gap: 5px;
+  padding: 5px;
+  max-width: 100%;
+  border-radius: 19px;
+  border: 1px solid var(--line);
+  background: #130f0d66;
+}
+.filters .marketSwitch button {
+  min-height: 50px;
+  padding: 10px 24px;
+  font:
+    600 clamp(15px, 1.1vw, 18px)/1.35 "Manrope Variable",
+    sans-serif;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  border-radius: 14px;
+}
+.filters .marketSwitch button:hover {
+  background: #efd0a011;
+  color: var(--ink);
+}
+.filters .marketSwitch button[aria-pressed="true"] {
+  background: linear-gradient(125deg, #ffdcab35, #e9bb7524);
+  color: var(--gold);
+  border-color: #f0c98e69;
+}
+select.chartPicker {
+  appearance: none;
+  box-sizing: border-box;
+  width: 146px;
+  height: 44px;
+  padding: 0 40px 0 15px;
+  line-height: 1.4;
+  border-radius: 13px;
+  font-weight: 600;
+  background: #342b25
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23efd0a0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E")
+    right 14px center / 16px no-repeat;
+}
+select.chartPicker:hover {
+  border-color: #efd0a077;
+}
+@supports (appearance: base-select) {
+  select.chartPicker {
+    appearance: base-select;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .chartPicker::picker-icon {
+    display: none;
+  }
+  .chartPicker::picker(select) {
+    min-width: 146px;
+  }
+  .chartPicker option {
+    min-height: 40px;
+    padding: 8px 11px;
+    gap: 8px;
+  }
+}
+.liveRing {
+  position: relative;
+  isolation: isolate;
+}
+.liveRing svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.liveRing circle {
+  pointer-events: visibleStroke;
+  cursor: pointer;
+  transition:
+    opacity 0.15s,
+    filter 0.15s;
+}
+.liveRing circle[data-active="true"] {
+  filter: brightness(1.17) drop-shadow(0 0 1.4px #ffdb9d55);
+}
+.liveRing > div {
+  position: relative;
+  z-index: 1;
+}
+.ringCenter,
+.chartAction > button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  z-index: 2;
+}
+.ringCenter {
+  border-radius: 50%;
+}
+.ringCenter:hover {
+  background: #efd0a008;
+}
+.chartAction {
+  position: relative;
+}
+.chartAction.step > button {
+  height: calc(100% + 40px);
+}
+.chartAction:has([data-active="true"]) .bar {
+  filter: brightness(1.28);
+  box-shadow: 0 0 12px #f4c88855;
+}
+.chartAction:has([data-active="true"]) small,
+.chartAction:has([data-active="true"]) .row {
+  color: var(--gold);
+}
+.ringLegend button[data-active="true"],
+.costLink[data-active="true"] {
+  background: #efd0a014;
+  color: var(--gold);
+}
+.costLink {
+  text-align: left;
+  justify-content: space-between;
+  color: var(--gold);
+}
+.costLink span {
+  color: var(--ink);
+}
+.sliceSummary {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+.sliceSummary b {
+  font-size: 1.8em;
+}
+.sliceRow {
+  text-align: left;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+.sliceRow small {
+  display: block;
+  margin-top: 3px;
+}
+.sliceRow span {
+  white-space: nowrap;
+  color: var(--gold);
+}
+@media (max-width: 900px) {
+  html:has(.drawerShade) {
+    overflow: hidden;
+  }
+  .drawerShade {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: #0b080677;
+    backdrop-filter: blur(6px);
+  }
+  aside.opened {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 41;
+    display: flex;
+    width: min(345px, 87vw);
+    height: 100dvh;
+    margin: 0;
+    padding: max(14px, env(safe-area-inset-top)) 14px
+      max(16px, env(safe-area-inset-bottom));
+    background: linear-gradient(148deg, #392d24, #1c1816 70%);
+    border-radius: 0 24px 24px 0;
+    box-shadow: 18px 0 68px #0006;
+    overscroll-behavior: contain;
+  }
+  .drawerTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    letter-spacing: 0.28em;
+    color: var(--gold);
+    padding-left: 14px;
+    font-weight: 650;
+    font-size: 18px;
+  }
+  .drawerTop button {
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    background: #ffffff0b;
+  }
+  .opened nav {
+    margin-block: 14px;
+  }
+  .opened .account {
+    padding-bottom: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opened {
+    animation: drawerIn 0.22s ease-out;
+  }
+  .drawerShade {
+    animation: revealPlaceholder 0.18s ease-out;
+  }
+}
+@keyframes drawerIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (max-width: 540px) {
+  .filters .marketSwitch {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr 0.8fr;
+    width: 100%;
+    gap: 3px;
+  }
+  .filters .marketSwitch button {
+    font-size: 14px;
+    min-height: 46px;
+    padding: 8px 4px;
+    white-space: nowrap;
+  }
+  .skeleton-product .channels {
+    height: 58px;
+  }
+  .costLink {
+    min-height: 53px;
+  }
+  select.chartPicker {
+    width: 132px;
+  }
+}
+.dayAmount {
+  display: inline-flex;
+  color: inherit;
+  padding: 0;
+  line-height: inherit;
+  border-radius: 4px;
+}
+.dayAmount:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: inherit;
+}
+.trend rect[role="button"] {
+  cursor: pointer;
+}
+.trend rect[role="button"]:focus-visible {
+  stroke: var(--gold);
+  stroke-width: 1px;
+}
+.skeleton-product .channels {
+  height: 62px;
+  align-content: center;
+}
+@media (max-width: 540px) {
+  .skeleton-product .channels {
+    height: 58px;
+  }
+}

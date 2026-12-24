@@ -1,0 +1,78 @@
+.financeTabs {
+  margin: 0;
+  gap: 6px;
+}
+.ledgerLink {
+  padding: 0;
+  background: none;
+  color: var(--gold);
+  border: 0;
+  text-align: left;
+}
+.ledgerLink:hover {
+  text-decoration: underline;
+}
+.financePanel .channels {
+  margin-bottom: 20px;
+}
+.financePanel input,
+.financePanel select {
+  max-width: 100%;
+  min-width: 0;
+}
+.financePanel td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.financePanel .row {
+  flex-wrap: wrap;
+}
+.financePanel .channels label {
+  display: grid;
+  gap: 5px;
+  max-width: 100%;
+}
+.traceRow {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.traceRow[data-focus="true"] small,
+.ledgerLink small {
+  color: var(--gold);
+}
+.traceRow .line {
+  gap: 12px;
+  align-items: baseline;
+}
+.traceRow .line span {
+  white-space: nowrap;
+}
+
+/* Common controls and section navigation */
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+button:disabled {
+  pointer-events: auto;
+}
+input:not([type="checkbox"]),
+select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+}
+input[type="checkbox"] {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  accent-color: var(--gold);
+  margin: 0 6px 0 0;
+}
+input::placeholder {
+  color: #b4a69a;
+  opacity: 1;
+}

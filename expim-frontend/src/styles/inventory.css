@@ -1,0 +1,63 @@
+.stockHead,
+.stockButtons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.stockHead {
+  margin-bottom: 20px;
+}
+.stockButtons {
+  justify-content: flex-end;
+  gap: 4px;
+}
+.stockButtons button {
+  color: var(--gold);
+  font-size: 0.92em;
+  padding: 8px;
+  background: #ffe5c00a;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.stockButtons button:hover {
+  background: #ffe5c028;
+}
+.stockButtons button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.warehouseTable small {
+  display: block;
+  color: var(--muted);
+}
+.warehouseTable td,
+.warehouseTable th {
+  padding: 14px 8px;
+}
+@media (max-width: 760px) {
+  .warehouseTable td {
+    padding: 5px 0;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .warehouseTable small {
+    flex-basis: auto;
+  }
+  .warehouseTable td[data-label="Склад"] small {
+    margin-left: 0;
+  }
+  .warehouseTable td[data-label="Склад"]:before {
+    margin-right: auto;
+  }
+  .warehouseTable td[data-label="Действия"]:before {
+    display: none;
+  }
+  .stockHead .channels {
+    gap: 4px;
+  }
+  .stockHead .channels button {
+    padding: 7px;
+  }
+}

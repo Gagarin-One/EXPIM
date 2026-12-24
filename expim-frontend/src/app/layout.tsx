@@ -1,5 +1,5 @@
+import { Access } from "@/core/auth/Access";
 import "./globals.css";
-import Access from "./access";
 export const dynamic = "force-dynamic";
 
 export const metadata = { title: "EXPIM · Управленческий учёт" };

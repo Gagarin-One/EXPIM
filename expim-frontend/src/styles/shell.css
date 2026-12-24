@@ -1,0 +1,72 @@
+.shell {
+  padding: 1.65vw;
+  display: grid;
+  grid-template-columns: clamp(210px, 14vw, 270px) minmax(0, 1fr);
+  gap: 1.6vw;
+  max-width: 2050px;
+  margin: auto;
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 1.65vw;
+  height: calc(100svh - 3.3vw);
+  overflow: auto;
+  padding: 1vw 10px;
+  background: linear-gradient(145deg, #fff1d819, #fff3e204), #211b182e;
+  backdrop-filter: blur(30px);
+  border-color: #ffe1b630;
+  border-top-color: #ffe1b677;
+  border-radius: 28px;
+}
+.brand {
+  text-align: center;
+  letter-spacing: 0.37em;
+  font-size: clamp(22px, 1.85vw, 32px);
+  font-weight: 600;
+  padding: 14px 0 14px 0.37em;
+}
+nav {
+  display: grid;
+  gap: 9px;
+  margin: 2.5vh 0;
+}
+nav a,
+.account button {
+  justify-content: start;
+  padding: 13px 15px;
+  gap: 18px;
+}
+nav a[aria-current] {
+  background: linear-gradient(120deg, #ffdab04a, #dca05e32);
+  box-shadow: inset 0 0 0 1px #ffd59b52;
+}
+.account {
+  margin-top: auto;
+  padding: 12px 15px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.account h2 {
+  font-size: 1em;
+}
+.account button {
+  margin-left: -15px;
+}
+small,
+th,
+footer,
+.metrics span {
+  color: var(--muted);
+}
+.mobile,
+.shell + footer {
+  display: none;
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}

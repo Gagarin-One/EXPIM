@@ -1,0 +1,72 @@
+.ringWrap {
+  container-type: inline-size;
+  flex: 1;
+  display: grid;
+  align-content: center;
+  gap: 14px;
+}
+.ringLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 1fr);
+  align-items: center;
+  gap: 5%;
+}
+.ring {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: min(96%, 270px);
+  justify-self: center;
+  border-radius: 50%;
+  box-shadow:
+    0 6px 24px #0002,
+    inset 0 0 0 1px #fff2;
+}
+.ring > div {
+  background: #211c19;
+  width: 73%;
+  height: 73%;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+.ring strong {
+  font-size: clamp(18px, 4cqw, 26px);
+  font-weight: 650;
+}
+.ringLegend button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 10px 1fr auto;
+  text-align: left;
+  gap: 10px;
+  border-radius: 9px;
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+.ringLegend button > span:first-child {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.ringLegend small {
+  display: block;
+  color: var(--gold);
+}
+.ringLegend b {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width:480px) {
+  .ringLayout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .ring {
+    width: 190px;
+  }
+}

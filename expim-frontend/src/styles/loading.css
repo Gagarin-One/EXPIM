@@ -1,0 +1,365 @@
+/* Loading surfaces keep the navigation and page background stationary. */
+.skeleton {
+  --bone: linear-gradient(105deg, #efd0a016 25%, #f6dab830 47%, #efd0a016 70%);
+  display: grid;
+  min-width: 0;
+  gap: var(--gap);
+  pointer-events: none;
+  animation: revealPlaceholder 0.2s ease-out 0.1s backwards;
+}
+.skeleton .bone,
+.bootMark::after {
+  display: block;
+  height: 12px;
+  border-radius: 12px;
+  background: var(--bone);
+  background-size: 240% 100%;
+  animation: glint 2s ease-in-out infinite;
+}
+.skeleton-session {
+  min-height: 100svh;
+  place-items: center;
+}
+.skeleton-session + footer {
+  display: none;
+}
+.bootMark {
+  font-weight: 600;
+  letter-spacing: 0.37em;
+  font-size: 26px;
+  color: var(--gold);
+  padding-left: 0.37em;
+}
+.bootMark::after {
+  content: "";
+  height: 2px;
+  margin: 18px 0.37em 0 0;
+  background-image: linear-gradient(
+    105deg,
+    #efd0a018 30%,
+    #efd0a0 50%,
+    #efd0a018 70%
+  );
+}
+@keyframes revealPlaceholder {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes glint {
+  from {
+    background-position: 140% 0;
+  }
+  to {
+    background-position: -40% 0;
+  }
+}
+.skeleton {
+  grid-template-columns: minmax(0, 1fr);
+}
+.skeleton .skeleton {
+  animation: none;
+}
+.skeleton .bone {
+  height: 0.74em;
+  border-radius: 6px;
+  max-width: 100%;
+}
+.skeleton-route {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+}
+.skeleton-route .bone {
+  height: 2px;
+  background-image: linear-gradient(
+    90deg,
+    transparent 25%,
+    #efcd9b94,
+    transparent 75%
+  );
+}
+.metrics .skNumber {
+  display: flex;
+  align-items: center;
+  height: 1.25em;
+}
+.skNumber .bone {
+  width: 4em;
+  font-size: inherit;
+  height: 0.82em;
+  border-radius: 0.23em;
+}
+.skMetrics > div:nth-child(3) .bone {
+  width: 3.1em;
+}
+.skeleton .skName {
+  width: 45%;
+  max-width: 138px;
+}
+.skeleton .skAmount {
+  width: 23%;
+  max-width: 79px;
+}
+.skeleton .skLine {
+  min-height: 1.5em;
+}
+.skeleton .line.skLine {
+  min-height: calc(1.5em + 21px);
+}
+.skeleton .line.skLine span {
+  margin-left: 0;
+}
+.skLine .skName {
+  margin-right: auto;
+}
+.skLine:nth-child(2n) .skName {
+  width: 34%;
+}
+.skeleton .line .skIcon {
+  width: 34px;
+  height: 30px;
+}
+.skeleton .ring {
+  display: grid;
+  height: auto;
+  border-radius: 50%;
+}
+.skeleton .ring > div {
+  align-items: center;
+  gap: 12px;
+}
+.skeleton .ring .skAmount {
+  width: 56%;
+  height: 1.35em;
+}
+.skSegment {
+  display: grid;
+  grid-template-columns: 10px 1fr 17%;
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  min-height: calc(2.7em + 16px);
+}
+.skSegment > span:first-child {
+  height: 10px;
+  border-radius: 50%;
+}
+.skSegment > div {
+  display: grid;
+  gap: 8px;
+}
+.skSegment .skName {
+  width: 69%;
+}
+.skSegment .skAmount {
+  width: 42%;
+  height: 0.6em;
+}
+.skSegment:nth-child(even) .skName {
+  width: 52%;
+}
+.skeleton .track .bone {
+  height: 100%;
+}
+.skCascade .bone {
+  position: absolute;
+  width: 82%;
+  left: 9%;
+  border-radius: 5px;
+}
+.skLegend span {
+  width: 9em;
+  margin-block: 0.38em;
+}
+.skLegend span:first-child {
+  width: 6em;
+  max-width: 6em;
+}
+.skPlot {
+  overflow: hidden;
+}
+.skSeries {
+  max-height: 320px;
+  position: relative;
+}
+.skSeries svg {
+  width: 100%;
+  height: 100%;
+  fill: #efd0a016;
+}
+.skSeries > div {
+  position: absolute;
+  inset: auto 0 4% 0;
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+}
+.skSeries .bone {
+  width: 2.1em;
+  height: 0.46em;
+}
+.skeleton .trend td .bone {
+  width: 62%;
+  margin-left: auto;
+}
+.skeleton .trend td:first-child .bone {
+  margin-left: 0;
+}
+.skeleton .trend td {
+  height: calc(1.5em + 21px);
+}
+.skeleton-table {
+  overflow: hidden;
+}
+.skeleton-table td {
+  height: calc(1.5em + 21px);
+}
+.skeleton-table td .bone {
+  width: 70%;
+  margin-left: auto;
+}
+.skeleton-table td:first-child .bone {
+  margin-left: 0;
+}
+.skeleton-table tr:nth-child(even) td .bone {
+  width: 53%;
+}
+.skeleton-table .warehouseTable td {
+  height: calc(2.7em + 29px);
+}
+.skeleton-catalog,
+.skeleton-compact {
+  gap: 0;
+}
+.skeleton-catalog .articleTags .bone {
+  width: 5.5em;
+  height: 2.5em;
+}
+.skeleton-catalog .articleTags .bone:first-child {
+  width: 3.5em;
+}
+.skeleton-catalog .skName {
+  height: 1.16em;
+  width: 56%;
+}
+.skeleton-catalog .skArrow {
+  width: 10px;
+  height: 10px;
+}
+.skeleton-form .skInput {
+  height: 44px;
+  margin-top: 12px;
+}
+.skeleton-product header .bone:first-child {
+  width: 6em;
+  height: 1.2em;
+  font-size: clamp(29px, 2.52vw, 44px);
+  padding-block: 0.2em;
+  background-clip: content-box;
+}
+.skeleton-product header .bone:nth-child(2) {
+  width: 18em;
+  height: 44px;
+}
+.skeleton-product .channels .bone {
+  width: 3.8em;
+  height: 37px;
+}
+.skeleton-product .channels .bone:first-child {
+  width: 8.5em;
+}
+@media (max-width: 760px) {
+  .skeleton-table td,
+  .skeleton-table .warehouseTable td {
+    height: auto;
+  }
+  .skeleton-table td .bone,
+  .skeleton-table tr:nth-child(even) td .bone {
+    width: 30%;
+    max-width: 108px;
+  }
+  .skeleton-table td:first-child .bone {
+    width: 46%;
+  }
+  .skLegend {
+    gap: 6px 12px;
+  }
+  .skLegend span:first-child {
+    margin-right: calc(100% - 6em);
+  }
+  .skLegend span:not(:first-child) {
+    width: min(9em, 46%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  .skeleton .bone,
+  .bootMark::after {
+    animation: none;
+  }
+}
+
+.skCount {
+  display: inline-block;
+  width: 1ch;
+  height: 0.75em;
+  border-radius: 3px;
+  background: #efd0a024;
+}
+.skeleton-catalog .skName {
+  height: 1.8em;
+  background-clip: content-box;
+  padding-block: 0.3em;
+}
+.skeleton-catalog .articleTags .bone {
+  height: calc(1.5em + 12px);
+}
+.skeleton-table td[data-label="Партии"] .bone {
+  height: calc(1.5em + 6px);
+  background-clip: content-box;
+  padding-block: 0.7em;
+}
+@media (min-width: 761px) and (max-width: 1160px) {
+  .skeleton-table .warehouseTable td {
+    height: calc(2.7em + 25px);
+  }
+}
+@media (max-width: 760px) {
+  .skeleton-table td:first-child {
+    min-height: calc(1.5em + 12px);
+  }
+  .skeleton-table .warehouseTable td:first-child {
+    min-height: calc(1.5em + 13px);
+  }
+  .skeleton-table .warehouseTable td[data-label="Действия"] {
+    min-height: 48px;
+    justify-content: flex-end;
+  }
+  .skeleton-table td[data-label="Партии"] {
+    min-height: 46px;
+  }
+}
+@media (max-width: 540px) {
+  .skeleton .skExpenseLines .skLine {
+    min-height: 53px;
+  }
+}
+
+@media (max-width: 680px) {
+  .skeleton-product .channels .bone {
+    height: 34px;
+    width: 3.1em;
+  }
+  .skeleton-product .channels .bone:first-child {
+    width: 7.8em;
+  }
+}
+@media (max-width: 540px) {
+  .skeleton-product header .bone:nth-child(2) {
+    width: 100%;
+  }
+}

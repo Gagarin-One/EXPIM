@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "check": "prettier --check src next.config.ts && eslint && tsc --noEmit",
+    "check": "node scripts/check-boundaries.mjs && prettier --check src next.config.ts && eslint && tsc --noEmit",
     "api:generate": "openapi-typescript ../expim-backend/openapi/schema.json -o src/api/schema.ts && prettier --write src/api/schema.ts",
     "format": "prettier --write src next.config.ts"
   },

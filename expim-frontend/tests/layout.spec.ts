@@ -8,6 +8,7 @@ test("Адаптивность разделов, вкладок и диалог�
   const errors: string[] = [];
   page.on("pageerror", (err) => errors.push(err.message));
   const check = async (name: string) => {
+    if (process.env.EXPIM_PREVIEW) await page.waitForLoadState("networkidle");
     for (const width of [320, 390, 768, 1024, 1440, 1920]) {
       await page.setViewportSize({ width, height: width < 600 ? 844 : 900 });
       await page.evaluate(async () => {
@@ -39,9 +40,12 @@ test("Адаптивность разделов, вкладок и диалог�
       });
       if (overflow.length)
         errors.push(name + " " + width + " " + overflow.join(","));
-      if (process.env.EXPIM_PREVIEW && [320, 1024, 1440].includes(width))
+      if (process.env.EXPIM_PREVIEW)
         await page.screenshot({
           path: info.outputPath(name + "-" + width + ".png"),
+          animations: "disabled",
+          caret: "hide",
+          fullPage: true,
         });
     }
   };

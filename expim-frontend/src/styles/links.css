@@ -1,0 +1,46 @@
+nav a,
+.productLink,
+.filters > a {
+  display: flex;
+  align-items: center;
+  border-radius: 13px;
+}
+.filters > a {
+  padding: 9px 14px;
+  color: var(--gold);
+  background: #efd0a012;
+}
+.rowProduct,
+.textAction {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-color: #efd0a04a;
+  text-underline-offset: 4px;
+}
+.rowProduct:hover,
+.textAction:hover {
+  text-decoration-color: currentColor;
+}
+.pnl td button,
+.dayAmount {
+  text-decoration: underline dotted #efd0a070;
+  text-underline-offset: 5px;
+}
+.textAction {
+  padding: 6px 0;
+}
+.journalToggle {
+  display: none;
+}
+@media (max-width: 760px) {
+  .journalToggle {
+    display: flex;
+    color: var(--gold);
+    padding: 10px 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .financePanel .journalFilters.folded {
+    display: none;
+  }
+}

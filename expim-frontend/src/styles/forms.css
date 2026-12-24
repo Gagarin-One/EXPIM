@@ -1,0 +1,131 @@
+dialog.panel {
+  margin: auto;
+  background: #211c19;
+  width: min(380px, 92vw);
+}
+dialog::backdrop {
+  background: #0009;
+  backdrop-filter: blur(8px);
+}
+.login {
+  width: min(420px, 92vw);
+  margin: 8vh auto 20px;
+  padding: 30px;
+}
+.login h1 {
+  font-size: 26px;
+  margin: 22px 0;
+}
+form,
+.demo {
+  display: grid;
+  gap: 15px;
+}
+input,
+.demo button,
+.primary {
+  width: 100%;
+  background: #fff1;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px;
+}
+input {
+  display: block;
+  margin-top: 6px;
+}
+.primary {
+  color: #211810;
+  background: var(--gold);
+  font-weight: 700;
+}
+.primary:hover {
+  background: #ffe5c0;
+  color: #17100a;
+}
+.demo {
+  margin-top: 24px;
+  gap: 8px;
+}
+.demo button {
+  justify-content: space-between;
+}
+footer {
+  text-align: center;
+  font-size: 12px;
+  padding-bottom: 24px;
+}
+[role="alert"] {
+  color: #ffb6a4;
+  padding: 10px;
+}
+@media (max-width: 1150px) {
+  .gridView {
+    grid-template-columns: 1fr 1fr;
+  }
+  .graph {
+    grid-column: span 2;
+  }
+  .chart {
+    min-height: 250px;
+  }
+}
+@media (max-width: 900px) {
+  .shell {
+    display: block;
+    padding: 16px;
+  }
+  .mobile {
+    display: flex;
+    letter-spacing: 0.28em;
+    margin-bottom: 12px;
+  }
+  aside {
+    display: none;
+  }
+  .opened {
+    display: block;
+    position: static;
+    height: auto;
+    margin-bottom: 16px;
+  }
+  .opened .brand {
+    display: none;
+  }
+  .metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .metrics > div:nth-child(odd) {
+    border: none;
+  }
+}
+@media (max-width: 630px) {
+  .gridView {
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .login {
+    padding: 24px;
+  }
+  .chart {
+    min-height: 185px;
+  }
+  .calendar {
+    padding: 8px 12px;
+  }
+  .metrics strong,
+  .metrics .skNumber {
+    font-size: 22px;
+  }
+  .metrics > div {
+    padding-left: 10px;
+  }
+}
