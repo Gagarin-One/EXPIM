@@ -10,9 +10,10 @@ test("От отчёта до проводок", async ({ page }) => {
   await expect(page.locator(".pnl [data-code=profit] td").first()).toHaveText(
     "1 610 ₽",
   );
+  const journalRows = page.locator(".financePanel table.operations tbody");
   await page.screenshot({ path: "/tmp/expim-finance.png", fullPage: true });
   await page.getByRole("button", { name: /Комиссия ↗/ }).click();
-  await expect(page.locator("tbody")).toContainText("Комиссия");
+  await expect(journalRows).toContainText("Комиссия");
   await page.getByRole("button", { name: "Код счёта" }).click();
   await page.getByLabel("Поиск · Код счёта").fill("логис");
   await page.getByRole("button", { name: /5300.*Логистика/ }).click();
@@ -24,7 +25,7 @@ test("От отчёта до проводок", async ({ page }) => {
   await page.getByRole("button", { name: "План счетов" }).click();
   await page.getByLabel("Категория").selectOption("expense");
   await page.getByRole("button", { name: /Комиссия ↗/ }).click();
-  await expect(page.locator("tbody")).toContainText("Комиссия");
+  await expect(journalRows).toContainText("Комиссия");
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(390);
