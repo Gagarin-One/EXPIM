@@ -8,70 +8,15 @@ from rest_framework import serializers as s
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from access.common import KEY, Capability, Conflict, Strict, once
+from access.common import KEY, Capability, Conflict, once
 from catalog.models import Product
 from inventory.models import Allocation
 
+from .filters import filter_journal
 from .ledger import close
-from .models import Account, Entry, PeriodClose, Posting
+from .models import Account, Entry, PeriodClose
 from .reports import report, statement
-
-
-class Metrics(s.Serializer):
-    revenue = s.CharField()
-    cogs = s.CharField()
-    expenses = s.CharField()
-    profit = s.CharField()
-    margin = s.CharField(allow_null=True)
-
-
-class ProductRow(Metrics):
-    id = s.UUIDField()
-    name = s.CharField()
-
-
-class Operation(Metrics):
-    market = s.CharField(allow_null=True)
-    date = s.DateField()
-    line = s.UUIDField()
-    sku = s.CharField()
-    product = s.CharField()
-    kind = s.CharField()
-    quantity = s.IntegerField()
-
-
-class StatementRow(s.Serializer):
-    code = s.CharField()
-    name = s.CharField()
-    current = s.CharField(allow_null=True)
-    previous = s.CharField(allow_null=True)
-    delta = s.CharField(allow_null=True)
-
-
-class Statement(s.Serializer):
-    start = s.DateField(allow_null=True)
-    end = s.DateField(allow_null=True)
-    rows = StatementRow(many=True)
-
-
-class TrendBucket(Metrics):
-    start = s.DateField()
-    end = s.DateField()
-    unit = s.CharField()
-
-
-class Profit(Metrics):
-    trend = TrendBucket(many=True)
-    statement = Statement(required=False)
-    product_rows = ProductRow(many=True)
-    daily = s.DictField(child=Metrics())
-    operation_count = s.IntegerField()
-    operations = Operation(many=True)
-    costs = s.DictField(child=s.CharField())
-    stock = s.CharField()
-    sku = s.DictField(child=Metrics())
-    products = s.DictField(child=Metrics())
-    markets = s.DictField(child=Metrics())
+from .serializers import AccountView, Closed, CloseRequest, Cost, JournalView, Profit
 
 
 class Financial(APIView):
@@ -124,73 +69,11 @@ class Summary(Financial):
             raise s.ValidationError("Некорректный период") from exc
 
 
-class AccountView(s.ModelSerializer):
-    parent_code = s.CharField(source="parent.code", allow_null=True)
-
-    class Meta:
-        model = Account
-        fields = (
-            "public_id",
-            "code",
-            "title",
-            "category",
-            "parent_code",
-            "group",
-            "active",
-        )
-
-
 class Accounts(Financial, generics.ListAPIView):
     serializer_class = AccountView
     queryset = Account.objects.select_related("parent").order_by("code")
     filterset_fields = ("category", "active")
     ordering_fields = ("code", "title")
-
-
-class Amount(s.ModelSerializer):
-    category = s.CharField(source="account.category")
-    code = s.CharField(source="account.code")
-    title = s.CharField(source="account.title")
-
-    class Meta:
-        model = Posting
-        fields = ("code", "title", "category", "debit", "amount")
-
-
-class JournalView(s.ModelSerializer):
-    market = s.CharField(source="line.document.cabinet.market", allow_null=True)
-    source_document = s.UUIDField(source="line.document.public_id")
-    source_kind = s.CharField(source="line.document.kind")
-    sale = s.SerializerMethodField()
-
-    def get_sale(self, obj) -> str | None:
-        doc = obj.line.document
-        if doc.kind == "sale":
-            return str(doc.public_id)
-        if doc.original and doc.original.kind == "sale":
-            return str(doc.original.public_id)
-        return None
-
-    sku = s.CharField(source="line.variant.sku")
-    document = s.UUIDField(source="document.public_id")
-    line = s.UUIDField(source="line.public_id")
-    postings = Amount(many=True)
-
-    class Meta:
-        model = Entry
-        fields = (
-            "public_id",
-            "date",
-            "document",
-            "line",
-            "sku",
-            "market",
-            "source_document",
-            "source_kind",
-            "sale",
-            "postings",
-            "created_at",
-        )
 
 
 @extend_schema_view(
@@ -219,48 +102,7 @@ class Journal(Financial, viewsets.ReadOnlyModelViewSet):
     )
 
     def get_queryset(self):
-        rows = super().get_queryset()
-        q = self.request.query_params
-        start = s.DateField().run_validation(q.get("start", "0001-01-01"))
-        end = s.DateField().run_validation(q.get("end", "9999-12-31"))
-        if start > end:
-            raise s.ValidationError("Некорректный период")
-        rows = rows.filter(date__range=(start, end))
-        skus = q.getlist("sku")
-        if len(skus) > 100:
-            raise s.ValidationError("Выберите до 100 артикулов")
-        if skus:
-            rows = rows.filter(line__variant__sku__in=skus)
-        if "metric" in q:
-            categories = ("revenue", "cogs", "expense")
-            metric = s.ChoiceField(
-                choices=(*categories, "profit", "gross")
-            ).run_validation(q["metric"])
-            selected = (
-                categories
-                if metric == "profit"
-                else categories[:2]
-                if metric == "gross"
-                else (metric,)
-            )
-            rows = rows.filter(
-                pk__in=Posting.objects.filter(account__category__in=selected).values(
-                    "entry_id"
-                )
-            )
-        if q.get("expense"):
-            rows = rows.filter(
-                pk__in=Posting.objects.filter(
-                    account__category="expense", account__title=q["expense"]
-                ).values("entry_id")
-            )
-        if q.get("account"):
-            rows = rows.filter(
-                pk__in=Posting.objects.filter(account__code=q["account"]).values(
-                    "entry_id"
-                )
-            )
-        return rows
+        return filter_journal(super().get_queryset(), self.request.query_params)
 
     serializer_class = JournalView
     filterset_fields = (
@@ -273,28 +115,6 @@ class Journal(Financial, viewsets.ReadOnlyModelViewSet):
         "document__cabinet__market",
     )
     ordering_fields = ("date", "created_at")
-
-
-class Cost(s.ModelSerializer):
-    line_cost = s.DecimalField(max_digits=30, decimal_places=2, read_only=True)
-    received_at = s.DateTimeField(source="lot.receipt.document.effective_at")
-    unit_cost = s.DecimalField(source="lot.unit_cost", max_digits=19, decimal_places=6)
-    line = s.UUIDField(source="issue.line.public_id")
-    receipt = s.UUIDField(source="lot.receipt.document.public_id")
-
-    class Meta:
-        model = Allocation
-        fields = (
-            "public_id",
-            "line",
-            "receipt",
-            "received_at",
-            "line_cost",
-            "unit_cost",
-            "quantity",
-            "cost",
-            "posted",
-        )
 
 
 class Fifo(Financial, generics.ListAPIView):
@@ -310,16 +130,6 @@ class Fifo(Financial, generics.ListAPIView):
     )
     filterset_fields = ("issue__line__public_id", "issue__line__variant__sku")
     ordering_fields = ("created_at",)
-
-
-class CloseRequest(Strict):
-    through = s.DateField()
-
-
-class Closed(s.ModelSerializer):
-    class Meta:
-        model = PeriodClose
-        fields = ("public_id", "through", "snapshot", "actor", "created_at")
 
 
 class Periods(Financial, generics.ListAPIView):

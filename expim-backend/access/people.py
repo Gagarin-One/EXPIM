@@ -5,38 +5,12 @@ from django.db import transaction
 from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import extend_schema
 from rest_framework import generics
-from rest_framework import serializers as s
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 
-from .common import Capability, Conflict, Strict
+from .common import Capability, Conflict
 from .models import Audit, Profile
-from .roles import ROLES
-
-
-class Person(s.ModelSerializer):
-    username = s.CharField(source="user.username")
-    active = s.BooleanField(source="user.is_active")
-    roles: s.SlugRelatedField = s.SlugRelatedField(
-        source="user.groups", many=True, read_only=True, slug_field="name"
-    )
-
-    class Meta:
-        model = Profile
-        fields = ("public_id", "username", "active", "roles")
-
-
-class NewPerson(Strict):
-    username = s.CharField(
-        max_length=150, validators=User._meta.get_field("username").validators
-    )
-    password = s.CharField(max_length=512, trim_whitespace=False, write_only=True)
-    role = s.ChoiceField(choices=list(ROLES))
-
-
-class EditPerson(Strict):
-    active = s.BooleanField(required=False)
-    role = s.ChoiceField(choices=list(ROLES), required=False)
+from .people_serializers import EditPerson, Event, NewPerson, Person
 
 
 def guard(request, roles):
@@ -117,12 +91,6 @@ class Edit(generics.GenericAPIView):
             user.save(update_fields=["is_active"])
         Session.objects.filter(loginsession__user=user).delete()
         return Response(Person(profile).data)
-
-
-class Event(s.ModelSerializer):
-    class Meta:
-        model = Audit
-        fields = ("public_id", "created_at", "actor", "action", "status", "target")
 
 
 class Events(generics.ListAPIView):

@@ -6,12 +6,14 @@ from django.db import connection, transaction
 from django.utils.timezone import is_naive
 
 from catalog.models import Variant
-from finance.ledger import day, period_lock, post, reverse_document, rub
-from finance.models import Account, PeriodClose
+from finance.ledger import day, period_lock
+from finance.models import PeriodClose
 from integrations.models import Outbox
 
 from .fifo import rebuild
-from .models import Document, Line, Movement
+from .models import Document, Line
+from .posting import post_movements
+from .rules import resolve_source, validate_operation
 
 K = Document.Kind
 
@@ -78,73 +80,25 @@ def record(
             raise ValueError("Idempotency conflict")
         return previous
     Variant.objects.select_for_update().get(pk=variant.pk)
-    if original and (
-        original.variant_id != variant.pk
-        or original.document.effective_at > at
-        or Document.objects.filter(kind=K.CANCEL, original=original.document).exists()
-    ):
-        raise ValueError("Invalid source")
-    if kind in (K.RETURN, K.EXPENSE):
-        if not original or original.document.kind != K.SALE:
-            raise ValueError("Sale required")
-        listing = original.listing
-        if kind == K.RETURN:
-            if warehouse.kind != "quarantine":
-                raise ValueError("Return requires quarantine")
-            price = original.unit_price
-    elif kind == K.RELEASE or (kind == K.SALE and original):
-        if (
-            not original
-            or original.document.kind != K.RESERVE
-            or original.warehouse_id != warehouse.pk
-        ):
-            raise ValueError("Invalid reservation")
-    elif kind == K.CANCEL:
-        if (
-            not original
-            or original.document.kind == K.CANCEL
-            or not reason
-            or quantity != original.quantity
-            or original.document.lines.count() != 1
-        ):
-            raise ValueError("Invalid cancellation")
-        if (
-            Line.objects.filter(original=original)
-            .exclude(document__kind=K.CANCEL)
-            .exclude(
-                document_id__in=Document.objects.filter(kind=K.CANCEL).values(
-                    "original_id"
-                )
-            )
-            .exists()
-        ):
-            raise ValueError("Reverse dependent documents first")
-        listing = original.listing
-        warehouse = original.warehouse
-        at = original.document.effective_at
-    elif original:
-        raise ValueError("Unexpected link")
-    if kind == K.SALE and (
-        not listing
-        or listing.variant_id != variant.pk
-        or not listing.cabinet.warehouses.filter(pk=warehouse.pk).exists()
-    ):
-        raise ValueError("Unknown listing or warehouse")
-    if kind in (K.SALE, K.RESERVE, K.RECEIPT) and warehouse.kind not in (
-        "own",
-        "marketplace",
-    ):
-        raise ValueError("Stock unavailable")
-    if kind == K.TRANSFER and (
-        not destination
-        or destination == warehouse
-        or destination.kind == warehouse.kind == "transit"
-    ):
-        raise ValueError("Invalid transfer")
-    if (charges and kind not in (K.SALE, K.EXPENSE)) or (
-        kind == K.EXPENSE and not charges
-    ):
-        raise ValueError("Invalid expenses")
+    at, warehouse, listing, price = resolve_source(
+        kind,
+        original=original,
+        variant=variant,
+        at=at,
+        warehouse=warehouse,
+        listing=listing,
+        price=price,
+        quantity=quantity,
+        reason=reason,
+    )
+    validate_operation(
+        kind,
+        variant=variant,
+        listing=listing,
+        warehouse=warehouse,
+        destination=destination,
+        charges=charges,
+    )
     doc = Document(
         kind=kind,
         key=key,
@@ -169,43 +123,22 @@ def record(
         original=original,
     )
 
-    def move(site, delta, reserved=0, reverse=None):
-        Movement.objects.create(
-            line=line,
-            warehouse=site,
-            delta=delta,
-            reserved=reserved,
-            reversal_of=reverse,
-        )
-
-    amount = rub(price * quantity)
-    if kind == K.RECEIPT:
-        move(warehouse, quantity)
-        post(doc, line, f"in:{doc.pk}", "1200", "2100", amount)
-    elif kind == K.SALE:
-        move(warehouse, -quantity, -quantity if original else 0)
-        post(doc, line, f"sale:{doc.pk}", "1300", "4100", amount)
-    elif kind == K.TRANSFER:
-        move(warehouse, -quantity)
-        move(destination, quantity)
-    elif kind == K.RETURN:
-        move(warehouse, quantity)
-        post(doc, line, f"refund:{doc.pk}", "4200", "1300", amount)
-    elif kind in (K.RESERVE, K.RELEASE):
-        move(warehouse, 0, quantity if kind == K.RESERVE else -quantity)
-    elif kind == K.CANCEL:
-        for movement in original.movement_set.all():
-            move(movement.warehouse, -movement.delta, -movement.reserved, movement)
-        reverse_document(doc, original.document)
-    for code, value in charges.items():
-        if not Account.objects.filter(
-            code=code, category="expense", active=True, group=False
-        ).exists():
-            raise ValueError("Invalid expense account")
-        post(doc, line, f"expense:{doc.pk}:{code}", code, "1300", value)
+    post_movements(doc, line, destination=destination, charges=charges)
     if kind != K.EXPENSE and not (
         kind == K.CANCEL and original.document.kind == K.EXPENSE
     ):
         rebuild(variant, doc)
     Outbox.objects.create(document=doc)
     return doc
+
+
+def record_operation(kind, *, key, actor, **data):
+    if kind == K.SALE:
+        data["variant"] = data["listing"].variant
+    if kind in (K.RETURN, K.CANCEL, K.EXPENSE, K.RELEASE):
+        source = data["original"]
+        data["variant"] = source.variant
+        if kind in (K.EXPENSE, K.CANCEL):
+            data["warehouse"] = source.warehouse
+            data["quantity"] = source.quantity
+    return record(kind, key=key, actor=actor, **data)
