@@ -1,4 +1,4 @@
-# EXPIM · Аналитика продаж на Ozon и Wildberries
+# Тестовое - EXPIM · Аналитика продаж на Ozon и Wildberries
 
 Запустите Docker Desktop, [скачайте ZIP](https://github.com/Gagarin-One/EXPIM/archive/refs/heads/main.zip) и распакуйте его. Откройте терминал в папке `EXPIM-main`, где лежит `compose.yaml`. Для первой сборки нужен интернет.
 
